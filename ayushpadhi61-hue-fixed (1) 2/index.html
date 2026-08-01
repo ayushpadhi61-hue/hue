@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A special digital journey crafted with love — for someone extraordinary.">
+  <meta name="theme-color" content="#09090B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>For You ❤️</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- AOS CSS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+</head>
+<body class="no-scroll">
+
+  <!-- ═══ Background Canvas ═══ -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ═══ Custom Cursor ═══ -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- ═══ Music Controller ═══ -->
+  <div class="music-control hidden" id="music-control">
+    <div class="volume-slider-wrap" id="volume-wrap">
+      <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="50">
+    </div>
+    <button class="music-btn" id="music-btn" aria-label="Toggle music">
+      <div class="icon-bars">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </button>
+  </div>
+
+  <!-- ═══ Random Memory FAB ═══ -->
+  <button class="fab random-memory-fab hidden" id="random-memory-btn" aria-label="Show random memory">
+    🎲
+  </button>
+
+  <!-- ═══ Random Memory Card ═══ -->
+  <div class="random-memory-overlay" id="random-memory-overlay"></div>
+  <div class="random-memory-card" id="random-memory-card">
+    <button class="close-btn" id="random-memory-close">✕</button>
+    <img id="random-memory-img" src="" alt="Memory">
+    <div class="content">
+      <p class="quote" id="random-memory-quote"></p>
+      <p class="memory-text" id="random-memory-text"></p>
+    </div>
+  </div>
+
+  <!-- ═══ Fireworks Canvas ═══ -->
+  <canvas id="fireworks-canvas" class="hidden"></canvas>
+
+  <!-- ═══ Main App Container ═══ -->
+  <div id="app">
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--          SECTION: LANDING              -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="landing" class="section">
+      <div class="sparkle">✨</div>
+      <p class="landing-text">A little surprise for someone very special...</p>
+      <button class="btn btn-primary btn-glow begin-btn" id="begin-btn">Begin</button>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--          SECTION: PASSWORD              -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="password-page" class="section hidden">
+      <div class="password-card glass">
+        <div class="heart-icon">🔒</div>
+        <h2>Only you know the answer</h2>
+        <p class="subtitle">Type the secret to unlock something special ❤️</p>
+        <div class="password-input-wrap">
+          <input type="password" id="password-input" placeholder="Enter the password..." autocomplete="off">
+          <span class="toggle-visibility" id="toggle-password">👁️</span>
+        </div>
+        <button class="btn btn-primary submit-btn" id="password-submit">Unlock ❤️</button>
+        <button class="hint-btn" id="hint-btn">Need a hint? 💡</button>
+        <div class="password-hint" id="password-hint"></div>
+        <p class="error-msg" id="password-error">That's not quite right... try again 💕</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--        SECTION: CINEMATIC INTRO         -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="cinematic-intro" class="section hidden">
+      <div class="intro-particle-field" id="intro-particles"></div>
+      <div id="intro-text-container"></div>
+      <div class="intro-names" id="intro-names"></div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--          SECTION: HOME / HERO           -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="home" class="section hidden">
+      <div class="hero-gradient"></div>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge" id="hero-badge"></span>
+        </div>
+        <h1 class="hero-heading" id="hero-heading"></h1>
+        <p class="hero-subtext" id="hero-subtext"></p>
+        <button class="btn btn-primary btn-glow" id="hero-cta"></button>
+      </div>
+      <div class="scroll-indicator" id="scroll-indicator">
+        <span>Scroll to explore</span>
+        <div class="chevron"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--          SECTION: TIMELINE              -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="timeline" class="section hidden">
+      <div class="section-inner">
+        <h2 class="section-title" data-aos="fade-up">Our Story</h2>
+        <div class="divider" data-aos="fade-up" data-aos-delay="100"></div>
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">Every chapter of us, from the very beginning</p>
+        <div class="timeline-container" id="timeline-container">
+          <div class="timeline-line">
+            <div class="timeline-line-fill" id="timeline-fill"></div>
+          </div>
+          <!-- Timeline items injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--          SECTION: GALLERY               -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="gallery" class="section hidden">
+      <div class="section-inner">
+        <h2 class="section-title" data-aos="fade-up">Our Gallery</h2>
+        <div class="divider" data-aos="fade-up" data-aos-delay="100"></div>
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">Captured moments, frozen in time</p>
+        <div class="gallery-grid" id="gallery-grid">
+          <!-- Polaroids injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--        SECTION: MEMORY CARDS            -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="memories" class="section hidden">
+      <div class="section-inner">
+        <h2 class="section-title" data-aos="fade-up">Memories</h2>
+        <div class="divider" data-aos="fade-up" data-aos-delay="100"></div>
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">Little moments that mean the world</p>
+        <div class="memories-grid" id="memories-grid">
+          <!-- Memory cards injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--        SECTION: LOVE LETTERS            -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="letters" class="section hidden">
+      <div class="section-inner">
+        <h2 class="section-title" data-aos="fade-up">Hidden Letters</h2>
+        <div class="divider" data-aos="fade-up" data-aos-delay="100"></div>
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">Find the hidden treasures to reveal secret messages ✨</p>
+        <div class="letters-grid" id="letters-grid">
+          <!-- Letter triggers injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--         SECTION: VOICE NOTES            -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="voicenotes" class="section hidden">
+      <div class="section-inner">
+        <h2 class="section-title" data-aos="fade-up">Voice Notes</h2>
+        <div class="divider" data-aos="fade-up" data-aos-delay="100"></div>
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">Press play and hear my heart 🎧</p>
+        <div class="voicenotes-list" id="voicenotes-list">
+          <!-- Voice notes injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--           SECTION: VIDEO                -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="video-section" class="section hidden">
+      <div class="section-inner">
+        <h2 class="section-title" data-aos="fade-up">Our Film</h2>
+        <div class="divider" data-aos="fade-up" data-aos-delay="100"></div>
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">A cinematic look at our love story</p>
+        <div class="video-container" id="video-container">
+          <div class="video-thumbnail img-placeholder" id="video-thumb" style="display:flex;align-items:center;justify-content:center;font-size:var(--text-lg);color:var(--text-muted);">
+            🎬 Add your video thumbnail
+          </div>
+          <div class="video-overlay">
+            <div class="video-play-btn"></div>
+            <p class="video-title" id="video-title"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--            SECTION: QUIZ                -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="quiz" class="section hidden">
+      <div class="section-inner">
+        <h2 class="section-title" data-aos="fade-up" id="quiz-title"></h2>
+        <div class="divider" data-aos="fade-up" data-aos-delay="100"></div>
+        <div class="quiz-container" id="quiz-container">
+          <div class="quiz-progress">
+            <p class="quiz-progress-text" id="quiz-progress-text">Question 1 of 10</p>
+            <div class="progress-bar">
+              <div class="progress-fill" id="quiz-progress-fill" style="width: 10%"></div>
+            </div>
+          </div>
+          <h3 class="quiz-question" id="quiz-question"></h3>
+          <div class="quiz-options" id="quiz-options">
+            <!-- Options injected by JS -->
+          </div>
+        </div>
+        <div class="quiz-result hidden" id="quiz-result">
+          <div class="quiz-score text-gradient" id="quiz-score"></div>
+          <p class="quiz-message" id="quiz-message"></p>
+          <button class="btn btn-primary" id="quiz-restart">Play Again 🔄</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--          SECTION: COUNTDOWN             -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="countdown" class="section hidden">
+      <div class="section-inner">
+        <h2 class="section-title" data-aos="fade-up" id="countdown-label"></h2>
+        <div class="divider" data-aos="fade-up" data-aos-delay="100"></div>
+        <div class="countdown-grid" data-aos="fade-up" data-aos-delay="200">
+          <div class="countdown-item">
+            <div class="countdown-value glass" id="countdown-days">000</div>
+            <span class="countdown-label">Days</span>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-value glass" id="countdown-hours">00</div>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-value glass" id="countdown-minutes">00</div>
+            <span class="countdown-label">Minutes</span>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-value glass" id="countdown-seconds">00</div>
+            <span class="countdown-label">Seconds</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--           SECTION: REASONS              -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="reasons" class="section hidden">
+      <div class="section-inner">
+        <h2 class="section-title" data-aos="fade-up">100 Reasons Why You're Amazing</h2>
+        <div class="divider" data-aos="fade-up" data-aos-delay="100"></div>
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">Click any number to reveal a reason ❤️</p>
+        <div class="reasons-grid" id="reasons-grid">
+          <!-- Reason cards injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--         SECTION: COMPLIMENTS            -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="compliments" class="section hidden">
+      <div class="section-inner">
+        <h2 class="section-title" data-aos="fade-up">Compliment Generator</h2>
+        <div class="divider" data-aos="fade-up" data-aos-delay="100"></div>
+        <div class="compliment-display">
+          <p class="compliment-text" id="compliment-text"></p>
+        </div>
+        <button class="btn btn-primary btn-glow" id="compliment-btn" data-aos="fade-up">Give Me A Compliment ✨</button>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--          SECTION: SCRAPBOOK             -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="scrapbook" class="section hidden">
+      <div class="section-inner">
+        <h2 class="section-title" data-aos="fade-up">Our Scrapbook</h2>
+        <div class="divider" data-aos="fade-up" data-aos-delay="100"></div>
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">Flip through the pages of our story 📖</p>
+        <div class="scrapbook-container" id="scrapbook-container">
+          <div class="scrapbook-book" id="scrapbook-book">
+            <!-- Pages injected by JS -->
+          </div>
+          <div class="scrapbook-controls">
+            <button class="btn btn-outline" id="scrapbook-prev">← Previous</button>
+            <span class="scrapbook-page-indicator" id="scrapbook-indicator">1 / 6</span>
+            <button class="btn btn-outline" id="scrapbook-next">Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--       SECTION: CONSTELLATION            -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="constellation" class="section hidden">
+      <div class="section-inner">
+        <h2 class="section-title" data-aos="fade-up">Our Constellation</h2>
+        <div class="divider" data-aos="fade-up" data-aos-delay="100"></div>
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">Every star holds a memory — click to discover ⭐</p>
+        <div class="constellation-canvas" id="constellation-canvas">
+          <!-- Stars injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--         SECTION: ENDING                 -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="ending" class="section hidden">
+      <div class="ending-gift-wrap" id="ending-gift-wrap">
+        <div class="gift-box" id="gift-box">
+          <div class="gift-bow">🎀</div>
+          <div class="gift-box-lid"></div>
+          <div class="gift-box-body">
+            <div class="gift-ribbon-v"></div>
+            <div class="gift-ribbon-h"></div>
+          </div>
+        </div>
+        <p class="ending-prompt">Click to open your gift 🎁</p>
+      </div>
+      <div class="ending-letter hidden" id="ending-letter">
+        <!-- Letter lines injected by JS -->
+      </div>
+      <h3 class="ending-closing hidden" id="ending-closing"></h3>
+    </section>
+
+  </div><!-- /app -->
+
+  <!-- ═══ Letter Modal ═══ -->
+  <div class="modal-overlay" id="letter-modal">
+    <div class="modal-content letter-content">
+      <button class="modal-close" id="letter-modal-close">✕</button>
+      <div class="paper">
+        <h3 class="letter-title" id="letter-title"></h3>
+        <p class="letter-body" id="letter-body"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Gallery Modal ═══ -->
+  <div class="modal-overlay" id="gallery-modal">
+    <div class="modal-content gallery-modal">
+      <button class="modal-close" id="gallery-modal-close">✕</button>
+      <img id="gallery-modal-img" src="" alt="Gallery photo">
+      <div class="gallery-modal-caption">
+        <h4 id="gallery-modal-caption"></h4>
+        <p id="gallery-modal-date"></p>
+      </div>
+    </div>
+    <button class="gallery-nav prev" id="gallery-prev">‹</button>
+    <button class="gallery-nav next" id="gallery-next">›</button>
+  </div>
+
+  <!-- ═══ Video Modal ═══ -->
+  <div class="modal-overlay" id="video-modal">
+    <div class="modal-content video-modal">
+      <button class="modal-close" id="video-modal-close">✕</button>
+      <video id="video-player" controls>
+        <source src="" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <!-- ═══ Reason Modal ═══ -->
+  <div class="modal-overlay" id="reason-modal">
+    <div class="modal-content reason-modal-content glass">
+      <button class="modal-close" id="reason-modal-close">✕</button>
+      <div class="reason-number" id="reason-number"></div>
+      <p class="reason-text" id="reason-text"></p>
+    </div>
+  </div>
+
+  <!-- ═══ Constellation Modal ═══ -->
+  <div class="modal-overlay" id="constellation-modal">
+    <div class="modal-content glass" style="padding:2rem;text-align:center;max-width:400px;border-radius:var(--radius-xl);">
+      <button class="modal-close" id="constellation-modal-close">✕</button>
+      <div style="font-size:3rem;margin-bottom:1rem;">⭐</div>
+      <h3 class="font-display" id="constellation-label" style="font-size:var(--text-2xl);margin-bottom:0.5rem;"></h3>
+      <p id="constellation-memory" style="color:var(--text-secondary);margin-bottom:0.5rem;"></p>
+      <span class="badge" id="constellation-date"></span>
+    </div>
+  </div>
+
+  <!-- ═══ External Libraries ═══ -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- ═══ App Scripts ═══ -->
+  <script src="data/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/transitions.js"></script>
+  <script src="js/landing.js"></script>
+  <script src="js/password.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/memories.js"></script>
+  <script src="js/letters.js"></script>
+  <script src="js/voicenotes.js"></script>
+  <script src="js/video.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/reasons.js"></script>
+  <script src="js/compliments.js"></script>
+  <script src="js/scrapbook.js"></script>
+  <script src="js/constellation.js"></script>
+  <script src="js/ending.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
